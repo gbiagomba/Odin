@@ -68,7 +68,7 @@ jobs:
 
       - name: Upload Rust binary artifact
         if: env.PROJECT_TYPE == 'rust' && startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.BINARY_NAME }}-${{ runner.os }}-${{ runner.arch }}
           path: |
@@ -116,7 +116,7 @@ jobs:
 
       - name: Upload Python package artifacts
         if: env.PROJECT_TYPE == 'python' && startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PYTHON_PACKAGE_NAME }}-dist
           path: dist/*
@@ -136,7 +136,7 @@ jobs:
       - name: Build (cross)
         run: cross build --release --target aarch64-unknown-linux-gnu
       - name: Upload binary (linux aarch64)
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.BINARY_NAME }}-linux-aarch64
           path: target/aarch64-unknown-linux-gnu/release/${{ env.BINARY_NAME }}*
@@ -153,7 +153,7 @@ jobs:
       - name: Build (macOS aarch64)
         run: cargo build --release --target aarch64-apple-darwin
       - name: Upload binary (macOS aarch64)
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.BINARY_NAME }}-macos-aarch64
           path: target/aarch64-apple-darwin/release/${{ env.BINARY_NAME }}*
@@ -170,7 +170,7 @@ jobs:
       - name: Build (windows aarch64)
         run: cargo build --release --target aarch64-pc-windows-msvc
       - name: Upload binary (windows aarch64)
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.BINARY_NAME }}-windows-aarch64
           path: target/aarch64-pc-windows-msvc/release/${{ env.BINARY_NAME }}.exe
