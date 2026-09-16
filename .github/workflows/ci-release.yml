@@ -77,7 +77,7 @@ jobs:
       # PYTHON TOOLCHAIN + CI PATH
       - name: Set up Python
         if: env.PROJECT_TYPE == 'python'
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
           cache: 'pip'
